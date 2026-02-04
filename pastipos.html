@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming IPOs | IPO360</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#0f172a', 
+                        accent: '#2563eb', 
+                        success: '#16a34a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Sticky Column Logic */
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 20;
+            border-right: 1px solid #f1f5f9;
+        }
+        .sticky-col::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -6px;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to right, rgba(0,0,0,0.05), transparent);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <nav class="sticky top-0 z-50 glass-effect border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-14 md:h-16">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <img class="h-6 md:h-8 w-auto" src="https://www.ipo360.in/assets/user/img/logo.png" alt="IPO360">
+                    </a>
+                    <div class="hidden md:flex ml-8 space-x-1">
+                        <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-accent hover:bg-slate-50 rounded-md transition-colors">Home</a>
+                        <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-accent hover:bg-slate-50 rounded-md transition-colors">Dashboard</a>
+                        <a href="#" class="px-3 py-2 text-sm font-medium text-accent bg-blue-50 rounded-md transition-colors">Upcoming IPOs</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="https://chat.whatsapp.com/KYewBHJ8J2mDHb16jhfa6l" target="_blank" class="flex items-center justify-center w-8 h-8 md:w-auto md:h-auto md:px-4 md:py-2 bg-green-50 text-green-700 text-xs md:text-sm font-semibold rounded-full hover:bg-green-100 transition-colors border border-green-200">
+                        <i class="fab fa-whatsapp text-lg md:mr-2"></i> <span class="hidden md:inline">Join Community</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <div class="mb-6">
+            <nav class="flex mb-2" aria-label="Breadcrumb">
+                <ol class="flex items-center space-x-2 text-sm text-slate-500">
+                    <li><a href="index.html" class="hover:text-accent">Home</a></li>
+                    <li><span class="text-slate-300">/</span></li>
+                    <li class="font-medium text-slate-900">Upcoming IPOs</li>
+                </ol>
+            </nav>
+            <h1 class="text-xl md:text-3xl font-bold text-slate-900 tracking-tight">Upcoming SEBI Approved IPOs</h1>
+            <p class="text-xs md:text-sm text-slate-500 mt-1">Companies with filed DRHP awaiting launch dates.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap">Filter:</span>
+                <select id="boardFilter" onchange="renderTable()" class="w-full sm:w-auto px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 focus:outline-none focus:border-blue-500 text-slate-700 font-medium">
+                    <option value="all">All Boards</option>
+                    <option value="Mainboard">Mainboard</option>
+                    <option value="SME">SME</option>
+                </select>
+            </div>
+            
+            <div class="relative w-full sm:w-64">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="searchInput" placeholder="Search Company..." class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-blue-500 transition-all">
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse whitespace-nowrap">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="sticky-col px-4 py-3 text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider w-44 md:w-auto">Company</th>
+                            
+                            <th class="px-4 py-3 text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Status</th>
+                            <th class="px-4 py-3 text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Fresh Issue</th>
+                            <th class="px-4 py-3 text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Offer For Sale</th>
+                            <th class="px-4 py-3 text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Approved Date</th>
+                            <th class="px-4 py-3 text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Shareholder Res.</th>
+                            <th class="px-4 py-3 text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center text-[10px] text-slate-400">
+            * Data is based on Draft Red Herring Prospectus (DRHP) filings.
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <img src="https://www.ipo360.in/assets/user/img/white.png" alt="IPO360" class="h-8 mb-4 opacity-90">
+                <p class="text-sm leading-relaxed max-w-xs">Your one-stop destination for reliable, accurate, and timely information on all Indian Mainboard and SME IPOs.</p>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition-colors">IPO Dashboard</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Upcoming IPOs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold mb-4">Legal</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Disclaimer</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-xs text-center">
+            &copy; 2026 IPO360. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const upcomingData = [
+            { name: "A-One Steel", type: "Mainboard", fresh: "₹600.00 Cr", ofs: "₹50.00 Cr", date: "30 May 25", sh: "-" },
+            { name: "Aastha Spintex", type: "Mainboard", fresh: "₹160.00 Cr", ofs: "-", date: "09 Jan 26", sh: "-" },
+            { name: "Snapdeal (Acevector)", type: "Mainboard", fresh: "₹300.00 Cr", ofs: "6.39 Cr Shares", date: "11 Nov 25", sh: "-" },
+            { name: "Aggcon Equipments", type: "Mainboard", fresh: "₹322.04 Cr", ofs: "0.94 Cr Shares", date: "17 Oct 25", sh: "-" },
+            { name: "Ajay Poly", type: "Mainboard", fresh: "₹238.00 Cr", ofs: "0.93 Cr Shares", date: "30 Apr 25", sh: "-" },
+            { name: "Alcobrew Distilleries", type: "Mainboard", fresh: "₹258.26 Cr", ofs: "1.80 Cr Shares", date: "08 Jan 26", sh: "-" },
+            { name: "Allchem Lifescience", type: "Mainboard", fresh: "₹190.00 Cr", ofs: "0.72 Cr Shares", date: "21 Aug 25", sh: "-" },
+            { name: "Allied Engineering", type: "Mainboard", fresh: "₹400.00 Cr", ofs: "0.75 Cr Shares", date: "30 Oct 25", sh: "-" },
+            { name: "Amir Chand Exports", type: "Mainboard", fresh: "₹550.00 Cr", ofs: "-", date: "08 Oct 25", sh: "-" },
+            { name: "Annu Projects", type: "Mainboard", fresh: "2.20 Cr Shares", ofs: "-", date: "17 Nov 25", sh: "-" },
+            { name: "Ardee Engineering", type: "Mainboard", fresh: "₹500.00 Cr", ofs: "₹80.00 Cr", date: "22 Aug 25", sh: "-" },
+            { name: "Augmont Enterprises", type: "Mainboard", fresh: "₹620.00 Cr", ofs: "₹180.00 Cr", date: "12 Jan 26", sh: "-" },
+            { name: "Boat (Imagine Marketing)", type: "Mainboard", fresh: "₹500.00 Cr", ofs: "₹1,000.00 Cr", date: "01 Aug 25", sh: "-" },
+            { name: "Greaves Electric Mobility", type: "Mainboard", fresh: "₹1,000.00 Cr", ofs: "18.94 Cr Shares", date: "08 May 25", sh: "Y - Greaves Cotton" },
+            { name: "Hero Fincorp", type: "Mainboard", fresh: "₹2,100.00 Cr", ofs: "₹1,568.13 Cr", date: "22 May 25", sh: "Y - Hero MotoCorp" },
+            { name: "Hero Motors", type: "Mainboard", fresh: "₹800.00 Cr", ofs: "₹400.00 Cr", date: "12 Sep 25", sh: "Y - Hero MotoCorp" },
+            { name: "Ciel HR Services", type: "Mainboard", fresh: "₹335.00 Cr", ofs: "0.47 Cr Shares", date: "14 Feb 25", sh: "-" },
+            { name: "Clean Max Enviro", type: "Mainboard", fresh: "₹1,500.00 Cr", ofs: "₹3,700.00 Cr", date: "30 Oct 25", sh: "-" },
+            { name: "Continuum Green Energy", type: "Mainboard", fresh: "₹1,250.00 Cr", ofs: "₹2,400.00 Cr", date: "15 Apr 25", sh: "-" },
+            { name: "Shiprocket", type: "Mainboard", fresh: "₹1,100.00 Cr", ofs: "₹1,242.35 Cr", date: "31 Oct 25", sh: "-" },
+        ];
+
+        // Logo Colors
+        const colors = [
+            'bg-blue-100 text-blue-700', 'bg-purple-100 text-purple-700', 'bg-pink-100 text-pink-700',
+            'bg-orange-100 text-orange-700', 'bg-teal-100 text-teal-700', 'bg-indigo-100 text-indigo-700'
+        ];
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        }
+
+        // Helper to check if data is empty/dash
+        function renderPill(data) {
+            if (!data || data === '-' || data === '0') {
+                return '<span class="text-slate-300 font-medium">-</span>';
+            }
+            return `<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded whitespace-nowrap">${data}</span>`;
+        }
+
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            const boardVal = document.getElementById('boardFilter').value;
+
+            tableBody.innerHTML = '';
+
+            const filteredData = upcomingData.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(searchVal);
+                const matchBoard = boardVal === 'all' || item.type === boardVal;
+                return matchSearch && matchBoard;
+            });
+
+            if(filteredData.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500 text-sm">No IPOs found matching your criteria.</td></tr>`;
+                return;
+            }
+
+            filteredData.forEach((item, index) => {
+                const logoColor = colors[index % colors.length];
+                const initials = getInitials(item.name);
+
+                const row = `
+                    <tr class="hover:bg-slate-50 transition-colors group">
+                        
+                        <td class="sticky-col px-4 py-3 align-middle bg-white group-hover:bg-slate-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="h-9 w-9 rounded-lg ${logoColor} flex items-center justify-center text-[10px] font-bold border border-white shadow-sm flex-shrink-0">
+                                    ${initials}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[13px] md:text-sm font-semibold text-slate-900 truncate max-w-[140px] md:max-w-none leading-tight">${item.name}</div>
+                                    <div class="text-[9px] md:text-[10px] text-slate-500 uppercase tracking-wide mt-0.5">${item.type}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-4 py-3 text-center align-middle">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-100 whitespace-nowrap">
+                                <i class="fas fa-check-circle text-[9px]"></i> SEBI Approved
+                            </span>
+                        </td>
+
+                        <td class="px-4 py-3 text-center align-middle">
+                            ${renderPill(item.fresh)}
+                        </td>
+
+                        <td class="px-4 py-3 text-center align-middle">
+                            ${renderPill(item.ofs)}
+                        </td>
+
+                        <td class="px-4 py-3 text-center align-middle text-xs font-medium text-slate-800">
+                            ${item.date}
+                        </td>
+
+                        <td class="px-4 py-3 text-center align-middle">
+                            ${item.sh !== '-' ? `<span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded border border-amber-100 whitespace-nowrap">${item.sh}</span>` : '<span class="text-slate-300">-</span>'}
+                        </td>
+
+                        <td class="px-4 py-3 text-center align-middle">
+                            <button class="text-slate-400 hover:text-accent transition-colors p-2">
+                                <i class="fas fa-arrow-right-to-bracket text-sm"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+        renderTable();
+    </script>
+</body>
+</html>
